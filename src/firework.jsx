@@ -1,0 +1,5 @@
+function firework({startPosX, endPosY}){
+
+    
+
+}

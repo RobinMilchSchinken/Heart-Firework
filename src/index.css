@@ -1,0 +1,64 @@
+html, body, #root{
+  height: 100%;
+}
+
+body{
+  margin: 0;
+}
+
+.App{
+  height: 100%;
+
+  /* display: flex;
+  align-items: center;
+  justify-content: center; */
+}
+
+.firework{
+  background-color: black;
+
+  height: 6vh;
+  width: 4vh;
+
+  position: absolute;
+  animation: flying var(--fw-duration);
+  animation-fill-mode: forwards;
+}
+
+@keyframes flying {
+  from {top: var(--fw-y);}
+  to {top: var(--fw-end-y);}
+}
+
+.heart{
+  background-color: red;
+
+  height: 30vh;
+  width: 30vh;
+
+    --c: red;
+  aspect-ratio: 1;
+  background:
+   /* 1 */ radial-gradient(circle at 60% 65%,var(--c) 64%,#0000 65%) top left/50% 50%,
+   /* 2 */ radial-gradient(circle at 40% 65%,var(--c) 64%,#0000 65%) top right/50% 50%,
+   /* 3 */ conic-gradient(from -45deg at 50% 85.5%,var(--c) 90deg,#0000 0) bottom/100% 50%;
+  background-repeat: no-repeat;
+
+  border-color: black;
+  border-width: 2vh;
+  border-style: dotted;
+
+  position: absolute;
+  animation: heartExplo var(--hrt-duration), heartfade var(--hrt-duration);
+  animation-fill-mode: forwards;
+}
+
+@keyframes heartExplo{
+  from {scale: 0;}
+  to {scale: var(--hrt-size);}
+}
+
+@keyframes heartfade{
+  from {opacity: 100%;}
+  to {opacity: 0%;}
+}
